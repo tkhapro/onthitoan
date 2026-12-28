@@ -63,7 +63,7 @@ footer{text-align:center;color:#566;padding:22px 0 30px;font-size:.93rem}
 })();
 </script>
 <script>
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))var coDieuKhien=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(coDieuKhien&&!sessionStorage.getItem('sw-da-tai-lai')){sessionStorage.setItem('sw-da-tai-lai','1');location.reload();}});navigator.serviceWorker.register('sw.js').then(function(r){r.update();}).catch(function(){});}catch(e){}
 </script>
 </body>
 </html>

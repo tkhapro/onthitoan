@@ -1,10 +1,11 @@
 /* Service worker web đề Toán: mở lần đầu cần mạng, sau đó mở lại/làm bài offline được.
-   - Precache trang chủ.
-   - Runtime cache mọi GET cùng nguồn (index, de/*-lam-bai.html) và MathJax cdnjs (kèm font nạp theo).
-   - Stale-while-revalidate: có mạng thì nền tự cập nhật bản mới, mất mạng dùng bản đã lưu.
-   - Link có ?v= (mã phiên bản chống cache) thì network-first để thấy bản mới ngay.
+   - HTML (trang chủ + de/*.html): network-first — có mạng luôn tải bản mới nhất
+     từ máy chủ trước, chỉ dùng bản lưu khi mất mạng/máy chủ lỗi. Học sinh bấm
+     từ trang chủ không kèm ?v= vẫn thấy bản mới ngay lần mở đầu sau cập nhật.
+   - MathJax cdnjs + tài nguyên tĩnh khác: stale-while-revalidate (nhanh + offline).
+   - Precache trang chủ; runtime cache GET cùng nguồn và MathJax cdnjs.
    - Không cache POST / gas_url nộp bài: nộp bài luôn cần mạng. */
-var CACHE = 'onthitoan-v1';
+var CACHE = 'onthitoan-v2';
 var CDN = 'cdnjs.cloudflare.com';
 
 self.addEventListener('install', function (e) {
@@ -26,12 +27,24 @@ self.addEventListener('activate', function (e) {
   );
 });
 
-function luu(req, res) {
+function khoa(req, url) {
+  /* Lưu theo đường dẫn bỏ ?v= để bản lưu offline luôn là bản mới nhất đã tải. */
+  if (url.origin === self.location.origin) return url.origin + url.pathname;
+  return req;
+}
+
+function luu(req, url, res) {
   if (res && (res.ok || res.type === 'opaque')) {
     var ban = res.clone();
-    caches.open(CACHE).then(function (c) { c.put(req, ban); });
+    caches.open(CACHE).then(function (c) { c.put(khoa(req, url), ban); });
   }
   return res;
+}
+
+function laHTML(req, url) {
+  return req.mode === 'navigate' ||
+         url.pathname.endsWith('/') ||
+         url.pathname.endsWith('.html');
 }
 
 self.addEventListener('fetch', function (e) {
@@ -42,9 +55,13 @@ self.addEventListener('fetch', function (e) {
   var cungNguon = url.origin === self.location.origin;
   if (!cungNguon && url.hostname !== CDN) return;         /* chỉ cache trang của mình + MathJax */
 
-  if (url.searchParams.has('v')) {                        /* link ?v= : ưu tiên bản mới nhất */
+  if (cungNguon && laHTML(req, url)) {                    /* HTML: network-first */
     e.respondWith(
-      fetch(req).then(function (res) { return luu(req, res); })
+      fetch(req, { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('may-chu-loi');
+          return luu(req, url, res);
+        })
         .catch(function () {
           return caches.match(req, { ignoreSearch: true })
             .then(function (r) { return r || caches.match('./'); });
@@ -53,11 +70,11 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  e.respondWith(
+  e.respondWith(                                          /* MathJax/tĩnh: stale-while-revalidate */
     caches.match(req, { ignoreSearch: true }).then(function (daLuu) {
-      var mang = fetch(req).then(function (res) { return luu(req, res); })
+      var mang = fetch(req).then(function (res) { return luu(req, url, res); })
         .catch(function () { return daLuu; });
-      return daLuu || mang;                               /* stale-while-revalidate */
+      return daLuu || mang;
     })
   );
 });
