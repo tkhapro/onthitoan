@@ -218,11 +218,11 @@ function bang(a,b){a=so(a);b=so(b);if(a==='')return false;return a===b||(!isNaN(
 /* đọc / đặt câu trả lời của một câu */
 function lay(c){var l=c.dataset.loai,x;
   if(l==='mc'){x=c.querySelector('.p.chon');return x?x.dataset.k:''}
-  if(l==='tf')return [].map.call(c.querySelectorAll('.y'),function(y){var b=y.querySelector('.chon');return b?b.dataset.k:'-'}).join('');
+  if(l==='tf')return yGoc(c).map(function(y){var b=y.querySelector('.chon');return b?b.dataset.k:'-'}).join('');
   x=c.querySelector('input,textarea');return x?x.value.trim():''}
 function dat(c,v){var l=c.dataset.loai;if(!v)return;
   if(l==='mc'){var p=c.querySelector('.p[data-k="'+v+'"]');if(p)p.classList.add('chon')}
-  else if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){var b=y.querySelector('[data-k="'+v[i]+'"]');if(b)b.classList.add('chon')});
+  else if(l==='tf')yGoc(c).forEach(function(y,i){var b=y.querySelector('[data-k="'+v[i]+'"]');if(b)b.classList.add('chon')});
   else c.querySelector('input,textarea').value=v}
 function daLam(c){var v=lay(c);return c.dataset.loai==='tf'?/[DS]/.test(v):v!==''}
 function diemCau(l,v,k){
@@ -234,7 +234,7 @@ function chuDA(l,k){return l==='tf'?k.split('').map(function(x,i){return 'abcd'[
 /* tô đúng/sai; lo = lộ cả đáp án đúng */
 function to(c,lo){var l=c.dataset.loai,k=c.dataset.da,v=lay(c);
   if(l==='mc')c.querySelectorAll('.p').forEach(function(p){p.classList.toggle('dung',p.dataset.k===k&&(lo||v===k));p.classList.toggle('sai',p.dataset.k===v&&v!==k)});
-  if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){y.querySelectorAll('button').forEach(function(b){var ch=b.classList.contains('chon');b.classList.toggle('dung',b.dataset.k===k[i]&&(lo||ch));b.classList.toggle('sai',ch&&b.dataset.k!==k[i])})});
+  if(l==='tf')yGoc(c).forEach(function(y,i){y.querySelectorAll('button').forEach(function(b){var ch=b.classList.contains('chon');b.classList.toggle('dung',b.dataset.k===k[i]&&(lo||ch));b.classList.toggle('sai',ch&&b.dataset.k!==k[i])})});
   if(l==='sa'){var i=c.querySelector('input');i.classList.toggle('dung',bang(v,k));i.classList.toggle('sai',v!==''&&!bang(v,k))}}
 function boTo(c){c.querySelectorAll('.dung,.sai').forEach(function(x){x.classList.remove('dung','sai')});var b=c.querySelector('.bao');if(b)b.textContent=''}
 function dungHet(c){var l=c.dataset.loai;return l==='tf'?lay(c)===c.dataset.da:l==='sa'?bang(lay(c),c.dataset.da):lay(c)===c.dataset.da}
@@ -289,6 +289,25 @@ function luyenTap(){
   function den(k){if(k<0||k>=CAU.length)return;i=k;CAU.forEach(function(c,j){c.hidden=j!==i});d.children[0].disabled=i===0;d.children[1].disabled=i===CAU.length-1;cap();luu()}
   saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input');if(n)n.readOnly=true}cap();luu()};
   den(i)}
+/* ý đúng/sai theo thứ tự gốc (data-i), bất kể thứ tự hiển thị đã xáo trộn */
+function yGoc(c){return [].slice.call(c.querySelectorAll('.y')).sort(function(a,b){return a.dataset.i-b.dataset.i})}
+function hoanVi(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);
+  for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function hopLe(p,n){return Array.isArray(p)&&p.length===n&&p.slice().sort(function(a,b){return a-b}).join()===Array.from({length:n},function(_,i){return i}).join()}
+/* xáo trộn phương án/ý trong từng câu bản Làm bài; data-k/data-i giữ gốc nên chấm điểm quy về đáp án gốc */
+function taoXao(st){if(st.xao)return;st.xao={};
+  CAU.forEach(function(c){var l=c.dataset.loai;
+    if(l==='mc')st.xao[c.dataset.n]=hoanVi(c.querySelectorAll('.p').length);
+    else if(l==='tf')st.xao[c.dataset.n]=hoanVi(c.querySelectorAll('.y').length)})}
+function xaoTron(st){
+  if(!st.xao)return;
+  CAU.forEach(function(c){var l=c.dataset.loai,p=st.xao[c.dataset.n];
+    if(l==='mc'){var pa=c.querySelector('.pa');if(!pa||!hopLe(p,pa.children.length))return;
+      var nut=[].slice.call(pa.children);
+      p.forEach(function(goc,i){var b=nut[goc];b.querySelector('b').textContent='ABCD'[i];pa.append(b)})}
+    else if(l==='tf'){var ys=yGoc(c);if(!ys.length||!hopLe(p,ys.length))return;
+      var cha=ys[0].parentNode;
+      p.forEach(function(goc,i){var y=ys[goc];y.querySelector('b').textContent='abcd'[i]+')';cha.append(y)})}})}
 /* ===== Làm bài ===== */
 function lamBai(){
   var st=doc()||{},dh=tao('span','dongho'),gio;cc.append(dh);
@@ -303,11 +322,11 @@ function lamBai(){
   function hien(m){[].forEach.call(than.children,function(x){if(x!==dau&&x!==kq)x.hidden=!m});dau.hidden=m}
   function tick(){var c=Math.ceil((st.het-Date.now())/1000);if(c<=0){dh.textContent='HẾT GIỜ';ketThuc();return}
     dh.textContent=('0'+Math.floor(c/60)).slice(-2)+':'+('0'+c%60).slice(-2)}
-  function chay(){hien(true);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
+  function chay(){hien(true);xaoTron(st);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
   function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
   function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
   saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
-  dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;ghi(st);chay()});
+  dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;taoXao(st);ghi(st);chay()});
   function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})})}
   function ketThuc(){if(st.nop)return;st.v=gom();st.nop=Date.now();ghi(st);khoaBai();cham()}
   function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
