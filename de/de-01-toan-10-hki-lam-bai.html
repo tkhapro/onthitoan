@@ -28,7 +28,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 .muc{font-size:.76rem;border-radius:20px;padding:1px 10px;background:#eef;color:#334}
 .mN{background:#E3F4E6;color:#1D5A2A}.mH{background:#E3EEFB;color:#1E4B7E}.mV{background:#FDF0D8;color:#7A4B00}.mC{background:#FBE3E0;color:#8E261B}
 .hinh{display:block;text-align:center;margin:10px 0;overflow-x:auto}
-.hinh svg,.hinh img{max-width:100%;height:auto;display:inline-block;vertical-align:middle}
+.hinh svg{max-width:100%;height:auto;display:inline-block;vertical-align:middle}
+.hinh img{max-width:min(560px,100%);height:auto;display:inline-block;vertical-align:middle;border-radius:12px}
 .p .hinh{margin:0}
 .kem{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.kem>div:last-child{max-width:min(360px,44vw)}
 .giua{text-align:center}.cuon{display:block;overflow-x:auto;margin:10px 0}
@@ -2050,6 +2051,9 @@ function trinhChieu(){
 ({'bai-giang':baiGiang,'luyen-tap':luyenTap,'lam-bai':lamBai,'trinh-chieu':trinhChieu})[D.ban]();
 })();
 
+</script>
+<script>
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('../sw.js').catch(function(){});}catch(e){}
 </script>
 </body>
 </html>
