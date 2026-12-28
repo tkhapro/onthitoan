@@ -35,13 +35,13 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 .giua{text-align:center}.cuon{display:block;overflow-x:auto;margin:10px 0}
 .bang{border-collapse:collapse;margin:0 auto}.bang td{border:1px solid #9aa;padding:4px 10px;text-align:center}
 .rieng{list-style:none}
-.pa{display:grid;gap:8px;margin-top:10px}.cot4{grid-template-columns:repeat(4,1fr)}.cot2{grid-template-columns:1fr 1fr}
+.pa{display:grid;gap:8px;margin-top:10px}.cot4{grid-template-columns:repeat(4,minmax(0,1fr))}.cot2{grid-template-columns:repeat(2,minmax(0,1fr))}.cot1{grid-template-columns:minmax(0,1fr)}
 .p{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:inherit;border:1.5px solid #c9d3d6;border-radius:10px;padding:8px 12px;min-height:46px;min-width:0}
-.p>span{min-width:0;overflow-x:auto;overflow-y:hidden;flex:1}
+.p>span{min-width:0;overflow:visible;overflow-wrap:anywhere;flex:1}.p mjx-container,.y mjx-container{max-width:100%}
 .p>b{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef2f3;font-size:.88rem}
 .p.chon,.nut2 .chon{border-color:var(--n);background:color-mix(in srgb,var(--n) 12%,#fff)}.p.chon>b{background:var(--n);color:#fff}
 .dung{border-color:#217A3A!important;background:#E4F5E8!important;color:#124a22!important}.sai{border-color:#B3261E!important;background:#FBE5E3!important;color:#7c1711!important}
-.y{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e3e8ea;padding:8px 0}.y>span:first-child{min-width:0;overflow-x:auto;overflow-y:hidden}
+.y{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e3e8ea;padding:8px 0}.y>span:first-child{min-width:0;overflow:visible;overflow-wrap:anywhere}
 .nut2{display:flex;gap:6px;flex:none}.nut2 button{border:1.5px solid #c9d3d6;background:#fff;color:inherit;border-radius:8px;min-width:58px;min-height:40px}
 .ngan{margin-top:10px}.ngan input{width:9em;font-size:1.1rem;padding:6px 10px;border:1.5px solid #9fb0b4;border-radius:8px;text-align:center}
 .tl{width:100%;margin-top:10px;border:1.5px solid #9fb0b4;border-radius:8px;padding:8px}
@@ -68,7 +68,7 @@ body.trinh-chieu{--co:1.5;overflow:hidden;background:#fff}
 .trinh-chieu .cc{position:relative;z-index:6}
 .trinh-chieu .p>b{width:1.7em;height:1.7em}
 #ve{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}#ve.bat{pointer-events:auto;cursor:crosshair}
-@media(max-width:640px){body{font-size:16px}.cot4{grid-template-columns:1fr 1fr}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau{padding:10px 12px}.trinh-chieu .cau{font-size:calc(12.5px*var(--co))}}
+@media(max-width:640px){body{font-size:16px}.cot4{grid-template-columns:minmax(0,1fr)}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau{padding:10px 12px}.trinh-chieu .cau{font-size:calc(12.5px*var(--co))}}
 @media print{.dau,.cc,footer,.bangso,.dieu{display:none}.cau{break-inside:avoid;border:0}}
 </style>
 <script>
