@@ -1927,7 +1927,7 @@ function trinhChieu(){
 
 </script>
 <script>
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('../sw.js').catch(function(){});}catch(e){}
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('../sw.js').then(function(r){r.update();}).catch(function(){});}catch(e){}
 </script>
 </body>
 </html>
