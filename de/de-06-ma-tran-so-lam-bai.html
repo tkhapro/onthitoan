@@ -1053,10 +1053,29 @@ function hoanVi(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);
   for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
 function hopLe(p,n){return Array.isArray(p)&&p.length===n&&p.slice().sort(function(a,b){return a-b}).join()===Array.from({length:n},function(_,i){return i}).join()}
 /* xáo trộn phương án/ý trong từng câu bản Làm bài; data-k/data-i giữ gốc nên chấm điểm quy về đáp án gốc */
+/* nhóm câu theo phần: các câu liên tiếp cùng loại, đúng cách dựng trang chia PHẦN I, II, III... */
+function nhomCau(){var g=[],truoc=null;CAU.forEach(function(c){if(c.dataset.loai!==truoc){truoc=c.dataset.loai;g.push([])}g[g.length-1].push(c)});return g}
 function taoXao(st){if(st.xao)return;st.xao={};
   CAU.forEach(function(c){var l=c.dataset.loai;
     if(l==='mc')st.xao[c.dataset.n]=hoanVi(c.querySelectorAll('.p').length);
-    else if(l==='tf')st.xao[c.dataset.n]=hoanVi(c.querySelectorAll('.y').length)})}
+    else if(l==='tf')st.xao[c.dataset.n]=hoanVi(c.querySelectorAll('.y').length)});
+  /* xáo thứ tự câu trong từng phần, phần giữ nguyên; lượt cũ chưa có xaoCau thì không xáo giữa chừng */
+  /* xáo lệch vị trí: không câu nào nằm đúng chỗ gốc, hai học sinh càng ít trùng nội dung ở cùng số câu */
+  st.xaoCau=nhomCau().map(function(g){var p,t=0;do{p=hoanVi(g.length);t++}while(g.length>1&&t<50&&p.some(function(x,i){return x===i}));return p})}
+/* đưa câu về vị trí hiển thị mới trong phần, đánh số lại Câu 1, 2... và sắp lại nút điều hướng;
+   data-n giữ số câu gốc nên bài nộp vẫn quy về đáp án gốc */
+function xaoCau(st){
+  if(!st.xaoCau)return;
+  nhomCau().forEach(function(g,pi){var p=st.xaoCau[pi];if(!hopLe(p,g.length))return;
+    var moc=g[g.length-1].nextSibling;
+    var nut=g.map(function(c){return nutSo(c)});
+    var mocNut=nut[nut.length-1]?nut[nut.length-1].nextSibling:null;
+    p.forEach(function(goc,i){var c=g[goc];
+      c.querySelector('.so').textContent='Câu '+(i+1);
+      var inp=c.querySelector('.ngan input');if(inp)inp.setAttribute('aria-label','Đáp số câu '+(i+1));
+      than.insertBefore(c,moc);
+      var b=nut[goc];if(b){b.textContent=i+1;b.setAttribute('aria-label','Phần '+(pi+1)+' câu '+(i+1));
+        if(b.parentNode)b.parentNode.insertBefore(b,mocNut)}})})}
 function xaoTron(st){
   if(!st.xao)return;
   CAU.forEach(function(c){var l=c.dataset.loai,p=st.xao[c.dataset.n];
@@ -1080,7 +1099,7 @@ function lamBai(){
   function hien(m){[].forEach.call(than.children,function(x){if(x!==dau&&x!==kq)x.hidden=!m});dau.hidden=m}
   function tick(){var c=Math.ceil((st.het-Date.now())/1000);if(c<=0){dh.textContent='HẾT GIỜ';ketThuc();return}
     dh.textContent=('0'+Math.floor(c/60)).slice(-2)+':'+('0'+c%60).slice(-2)}
-  function chay(){hien(true);xaoTron(st);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
+  function chay(){hien(true);xaoCau(st);xaoTron(st);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
   function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
   function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
   saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
