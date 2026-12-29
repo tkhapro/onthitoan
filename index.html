@@ -1,14 +1,115 @@
-<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hệ thống đang đóng — Ôn thi Toán thầy Kha</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#e8f7f8,#cfeef2);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b3b4d;padding:24px;box-sizing:border-box}
-.card{background:#fff;border-radius:24px;box-shadow:0 18px 50px rgba(11,59,77,.18);padding:48px 36px;max-width:520px;text-align:center}
-.lock{font-size:56px;line-height:1}.h1{font-size:30px;font-weight:800;margin:18px 0 10px}
-.p{font-size:18px;line-height:1.6;color:#33565f;margin:0}.foot{margin-top:26px;font-size:15px;color:#6b8a92;font-weight:600}</style></head>
-<body><main class="card"><div class="lock">🔒</div>
-<div class="h1">Hệ thống đang đóng</div>
-<p class="p">Các em chờ thầy mở lại nhé.<br>Khi thầy mở, các em vào lại đúng link này để làm bài.</p>
-<div class="foot">Ôn thi Toán — Thầy Kha</div></main>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})}</script>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi Toán — Thầy Kha</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:#3a0d12;background:radial-gradient(circle at 15% 0,#c81e2b 0,#8f0f1d 38%,#6d0814 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,215,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,120,.07) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.doi{position:fixed;top:110px;width:58px;padding:18px 6px;text-align:center;color:#ffe9a8;background:linear-gradient(#b31224,#7d0a18);border:2px solid #e8b64c;border-radius:10px;font-weight:800;letter-spacing:.35em;writing-mode:vertical-rl;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:2}
+.doi.trai{left:14px}.doi.phai{right:14px}
+.khung{max-width:1080px;margin:auto;padding:0 18px 40px;position:relative}
+.banner{text-align:center;padding:76px 16px 26px;color:#fff}
+.chuc{color:#ffd94d;font-weight:900;letter-spacing:.12em;font-size:clamp(1rem,3vw,1.5rem);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+h1{margin:.15em 0;color:#ffe9a8;font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;text-shadow:0 3px 0 #7d0a18,0 8px 24px rgba(0,0,0,.45)}
+.phu{color:#fff3d6;font-weight:600}
+.den{display:inline-block;width:34px;height:42px;margin:0 10px;background:radial-gradient(circle at 50% 35%,#ffdf8a,#e33 65%,#a00);border:2px solid #e8b64c;border-radius:50%;vertical-align:middle;box-shadow:0 0 22px #ffb84d}
+.loc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.loc button{border:2px solid rgba(255,233,168,.7);color:#fff;font:inherit;font-weight:800;padding:12px 26px;border-radius:14px;cursor:pointer;min-height:50px}
+.loc button[aria-pressed=true]{outline:3px solid #ffd94d;filter:brightness(1.15)}
+.b10{background:#0e9b8a}.b11{background:#3b4fd8}.b12{background:#d81b74}.ball{background:#8f0f1d}
+.tim input{width:100%;padding:13px 16px;border:2px solid #e8b64c;border-radius:14px;font:inherit;background:#fffaf0}
+.bai{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;background:linear-gradient(#fffdf6,#fff3d6);border:1px solid #e8b64c;border-radius:18px;padding:13px 16px;margin:11px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.so{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8b64c);color:#7d0a18;font-weight:900;border:2px solid #b31224}
+.ten{font-weight:800;color:#7d0a18}.ten small{display:block;color:#8a6a3b;font-weight:600}
+.nut{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.n{color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:12px;min-height:46px;display:inline-flex;align-items:center}
+.lam-bai{background:linear-gradient(#e33,#a00);border:2px solid #ffd94d;box-shadow:0 4px 14px rgba(180,0,20,.45)}
+.bai-giang{background:#1C7378}.luyen-tap{background:#2C5D96}.trinh-chieu{background:#8D3567}
+footer{text-align:center;color:#ffe9a8;padding:18px}
+[hidden]{display:none!important}
+@media(max-width:900px){.doi{display:none}}
+@media(max-width:640px){.bai{grid-template-columns:42px 1fr}.nut{grid-column:1/-1}.n{flex:1;justify-content:center}.loc button{flex:1;padding:12px 8px}}
+
+.nhac{position:fixed;top:14px;right:14px;z-index:50;border:2px solid #ffd94d;background:linear-gradient(#e33,#a00);color:#fff8dc;font:inherit;font-weight:900;padding:12px 20px;border-radius:999px;cursor:pointer;min-height:48px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.nhac:hover{filter:brightness(1.12)}
+.nhac[aria-pressed=true]{background:linear-gradient(#ffb84d,#e07b00);color:#5a0a12}
+@media(max-width:640px){.nhac{top:10px;right:10px;padding:10px 15px;font-size:.95rem}}
+</style></head><body><button class="nhac" id="nut-nhac" type="button" aria-pressed="false">🎵 Bật nhạc Tết</button>
+<div class="doi trai">VẠN SỰ NHƯ Ý · 2027</div><div class="doi phai">AN KHANG THỊNH VƯỢNG · 2027</div>
+<main class="khung"><header class="banner"><div><span class="den"></span><span class="chuc">🌼 CHÚC MỪNG NĂM MỚI 2027 🌸</span><span class="den"></span></div>
+<h1>ÔN THI TOÁN<br>THẦY KHA</h1><p class="phu">Lớp 10 → Lớp 12 · Thi thử TN THPT 2027 môn Toán · Chọn đề và bấm Làm bài nhé các em</p></header>
+<nav class="loc"><button class="ball" data-lop="0" aria-pressed="true">Tất cả</button><button class="b10" data-lop="10" aria-pressed="false">Lớp 10</button><button class="b11" data-lop="11" aria-pressed="false">Lớp 11</button><button class="b12" data-lop="12" aria-pressed="false">Lớp 12</button></nav>
+<div class="tim"><input type="search" placeholder="Tìm đề theo tên…" aria-label="Tìm đề"></div>
+<article class="bai lop12" data-lop="12"><div class="so">1</div><div class="ten">ÔN TỐT NGHIỆP 2027 - ĐỀ 01<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-01-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop12" data-lop="12"><div class="so">2</div><div class="ten">ĐỀ 5 THEO MA TRẬN SỞ<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-05-ma-tran-so-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop12" data-lop="12"><div class="so">3</div><div class="ten">ĐỀ 4 THEO MA TRẬN SỞ<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-04-ma-tran-so-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop12" data-lop="12"><div class="so">4</div><div class="ten">ĐỀ 6 THEO MA TRẬN SỞ<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-06-ma-tran-so-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop12" data-lop="12"><div class="so">5</div><div class="ten">ĐỀ 7 THEO MA TRẬN SỞ<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-07-ma-tran-so-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop10" data-lop="10"><div class="so">6</div><div class="ten">ĐỀ 1 TOÁN 10 HKI<small>Toán 10 · 90 phút</small></div><div class="nut"><a class="n bai-giang" href="de/de-01-toan-10-hki-bai-giang.html">📖 Bài giảng</a><a class="n luyen-tap" href="de/de-01-toan-10-hki-luyen-tap.html">✍️ Luyện tập</a><a class="n lam-bai" href="de/de-01-toan-10-hki-lam-bai.html">📝 Làm bài</a><a class="n trinh-chieu" href="de/de-01-toan-10-hki-trinh-chieu.html">🖥️ Trình chiếu</a></div></article>
+<article class="bai lop10" data-lop="10"><div class="so">7</div><div class="ten">ĐỀ 2 TOÁN 10 HKI<small>Toán 10 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-02-toan-10-hki-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop10" data-lop="10"><div class="so">8</div><div class="ten">ĐỀ 3 TOÁN 10 HKI<small>Toán 10 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-03-toan-10-hki-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop10" data-lop="10"><div class="so">9</div><div class="ten">ĐỀ 4 TOÁN 10 HKI<small>Toán 10 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-04-toan-10-hki-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop11" data-lop="11"><div class="so">10</div><div class="ten">ĐỀ 1 TOÁN 11 HKI<small>Toán 11 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-01-toan-11-hki-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop11" data-lop="11"><div class="so">11</div><div class="ten">ĐỀ 2 TOÁN 11 HKI<small>Toán 11 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-02-toan-11-hki-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop12" data-lop="12"><div class="so">12</div><div class="ten">ĐỀ 1 TOÁN 12 HKI TRUNG TÂM<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-01-toan-12-hki-trung-tam-lam-bai.html">📝 Làm bài</a></div></article>
+<article class="bai lop12" data-lop="12"><div class="so">13</div><div class="ten">ĐỀ 2 TOÁN 12 HKI TRUNG TÂM<small>Toán 12 · 90 phút</small></div><div class="nut"><a class="n lam-bai" href="de/de-02-toan-12-hki-trung-tam-lam-bai.html">📝 Làm bài</a></div></article>
+
+<footer>Ôn thi Toán — Thầy Kha · Chúc các em năm mới học giỏi, thi tốt 🌼</footer></main>
+<script>
+let lop=0;const q=document.querySelector('.tim input');
+function loc(){const s=q.value.toLowerCase();document.querySelectorAll('.bai').forEach(x=>x.hidden=!((!lop||x.dataset.lop==lop)&&x.textContent.toLowerCase().includes(s)))}
+document.querySelectorAll('.loc button').forEach(b=>b.onclick=()=>{lop=+b.dataset.lop;document.querySelectorAll('.loc button').forEach(x=>x.setAttribute('aria-pressed',x==b));loc()});
+q.oninput=loc;
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}catch(e){}
+</script>
+<script>
+/* Nhạc Tết tự sáng tác bằng Web Audio: giai điệu ngũ cung nguyên bản, không file nhạc, không bản quyền.
+   Chỉ phát sau khi bấm nút (trình duyệt chặn autoplay có tiếng). Âm lượng tổng 25%. */
+(function(){
+var nut=document.getElementById('nut-nhac');if(!nut)return;
+var ctx=null,master=null,hen=null,dangPhat=false,buoc=0,tiep=0;
+var giaiDieu=[72,76,79,81,79,76,74,76,72,76,79,76,74,72,74,0,76,79,81,79,76,79,81,84,81,79,76,74,72,74,76,0];
+var tram=[48,55,57,55];
+function tanSo(m){return 440*Math.pow(2,(m-69)/12)}
+function not(m,t,dai,loai,am){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=loai;o.frequency.value=tanSo(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(am,t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dai);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dai+0.05);
+  if(loai==='triangle'){ /* bồi âm chuông nhẹ */
+    var o2=ctx.createOscillator(),g2=ctx.createGain();
+    o2.type='sine';o2.frequency.value=tanSo(m)*2;
+    g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(am*0.3,t+0.005);
+    g2.gain.exponentialRampToValueAtTime(0.0001,t+dai*0.6);
+    o2.connect(g2);g2.connect(master);o2.start(t);o2.stop(t+dai);
+  }
+}
+function lenLich(){
+  var nhip=60/112/2; /* móc đơn, tempo 112 */
+  while(tiep<ctx.currentTime+0.18){
+    var m=giaiDieu[buoc%giaiDieu.length];
+    if(m)not(m,tiep,0.5,'triangle',0.5);
+    if(buoc%8===0)not(tram[(buoc/8)%4],tiep,1.6,'sine',0.35);
+    if(buoc%8===4)not(tram[(buoc/8|0)%4]+7,tiep,0.9,'sine',0.18);
+    tiep+=nhip;buoc++;
+  }
+}
+function bat(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=0.25;master.connect(ctx.destination);
+    window.__nhacCtx=ctx;}
+  ctx.resume();
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setTargetAtTime(0.25,ctx.currentTime,0.05);
+  buoc=0;tiep=ctx.currentTime+0.06;lenLich();
+  hen=setInterval(lenLich,80);dangPhat=true;
+  nut.textContent='🔇 Tắt nhạc';nut.setAttribute('aria-pressed','true');
+}
+function tat(){
+  if(hen)clearInterval(hen);hen=null;dangPhat=false;
+  if(ctx&&master)master.gain.setTargetAtTime(0,ctx.currentTime,0.05);
+  nut.textContent='🎵 Bật nhạc Tết';nut.setAttribute('aria-pressed','false');
+}
+nut.addEventListener('click',function(){dangPhat?tat():bat()});
+window.__nhacTet={dangPhat:function(){return dangPhat}};
+})();
+</script>
 </body></html>
