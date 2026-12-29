@@ -56,6 +56,7 @@ mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .dieu{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
 .the{background:#fff;border-radius:14px;padding:18px;margin:18px 0;border:1px solid #d5dfe1}.the h2{margin-top:0}.the label{display:block;margin:10px 0;font-weight:600}.the input{display:block;width:100%;padding:9px 12px;border:1.5px solid #9fb0b4;border-radius:8px;font-weight:400;margin-top:4px}
 .diem{font-size:2rem;font-weight:800;color:var(--n);margin:.2em 0}
+.lammoi{margin-top:8px;font-size:1.05rem;font-weight:700;padding:11px 26px;min-height:48px}
 footer{text-align:center;color:#566;font-size:.9rem;padding:20px 14px 34px}
 /* trình chiếu */
 body.trinh-chieu{--co:1.5;overflow:hidden;background:#fff}
@@ -326,12 +327,20 @@ function lamBai(){
   dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;taoXao(st);ghi(st);chay()});
   function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})})}
   function ketThuc(){if(st.nop)return;st.v=gom();st.nop=Date.now();ghi(st);khoaBai();cham()}
+  /* làm bài mới sau khi nộp thành công: lượt đã nộp giữ trong bảng điểm, lượt mới mã lượt/xáo trộn mới.
+     Chỉ giữ họ tên/lớp điền sẵn, xóa đáp án/xáo trộn/đồng hồ/trạng thái đã nộp rồi tải lại trang về màn hình bắt đầu.
+     Bài chưa gửi được (cho) không có nút này, chỉ Gửi lại, nên không mất bài chưa về bảng điểm. */
+  function lamMoi(){if(!st.kq)return;
+    if(!confirm('Lượt đã nộp được giữ trong bảng điểm. Làm lại sẽ là lượt mới, câu và phương án xáo trộn lại. Em bắt đầu lượt mới nhé?'))return;
+    var ten=st.ten,lop=st.lop;st={ten:ten,lop:lop};ghi(st);location.reload()}
   function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
     kq.append(tao('h2','','Kết quả của '+st.ten+' ('+st.lop+')'));
     var f=function(x){return (Math.round(x*100)/100).toLocaleString('vi-VN')};
     kq.append(tao('p','diem',f(o.diem)+' / '+f(o.tong)+' điểm'));
     if(o.tong>0&&o.tong!==10)kq.append(tao('p','','Quy về thang 10: '+f(o.diem/o.tong*10)));
     if(D.coTuLuan)kq.append(tao('p','','Chưa gồm phần tự luận, thầy cô chấm riêng.'));
+    kq.append(tao('p','','Muốn luyện tập lại, em bấm Làm bài mới: lượt đã nộp vẫn giữ trong bảng điểm, lượt mới xáo trộn câu và phương án khác.'));
+    nut('Làm bài mới',lamMoi,kq,'nutto lammoi');
     CAU.forEach(function(c){var r=(o.cau||{})[c.dataset.n],b=nutSo(c);if(r===undefined)return;b.classList.remove('day');b.classList.add(r==='dung'?'dung':'sai');
       if(c.dataset.da!==undefined)to(c,true);else if(c.dataset.loai==='mc'){var p=c.querySelector('.p.chon');if(p)p.classList.add(r==='dung'?'dung':'sai')}});
     kq.scrollIntoView()}
@@ -345,7 +354,8 @@ function lamBai(){
     .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
     .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
   window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();
+  else{hien(false);if(st.ten)dau.ten.value=st.ten;if(st.lop)dau.lop.value=st.lop}}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
