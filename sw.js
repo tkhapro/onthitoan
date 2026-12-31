@@ -5,7 +5,7 @@
    - MathJax cdnjs + tài nguyên tĩnh khác: stale-while-revalidate (nhanh + offline).
    - Precache trang chủ; runtime cache GET cùng nguồn và MathJax cdnjs.
    - Không cache POST / gas_url nộp bài: nộp bài luôn cần mạng. */
-var CACHE = 'onthitoan-v4-tet-2027';
+var CACHE = 'onthitoan-v5-de05-toan10';
 var CDN = 'cdnjs.cloudflare.com';
 
 self.addEventListener('install', function (e) {
